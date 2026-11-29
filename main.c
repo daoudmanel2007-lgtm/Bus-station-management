@@ -16,16 +16,18 @@ void encode(char s[]) {
 bool login(void) {
 	char user[100], pass[100];
 	for (int i = 0; i < 3; i++) {
-		printf("\n\n========== LOGIN ==========\n");
+		printf("\n\n__________LOGIN ____________\n");
 		printf("Username : ");
 		scanf("%s", user);
 		printf("Password : ");
 		scanf("%s", pass);
 		encode(pass);
+		printf("________________________________\n");
 		if (strcmp(user, "G31") == 0 && strcmp(pass, "usthb2026GRP31") == 0)
 			return true;
 		printf("Wrong, try again.\n");
 	}
+	printf("___________LOGIN FAILED ____________\n");
 	return false;
 }
 
