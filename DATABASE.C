@@ -1,181 +1,104 @@
-#include "datastructure.h"
-#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
- 
-int ReadInt(const char message[]) {
-    int x;
-    printf("%s", message);
-    scanf("%d", &x);
-    while (getchar() != '\n');
-    return x;
+#include <string.h>
+#include  "datastructure.h"
+/* run this program using the console pauser or add your own getch, system("pause") or input loop */
+
+// codification 
+void encode(char s[]) {
+	for (int i = 0; s[i] != '\0'; i++) {
+		if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 32;
+		else if (s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + 32;
+	}
 }
 
-void ReadString(const char message[], char str[], int size) {
-    printf("%s", message);
-    fgets(str, size, stdin);
-    str[strcspn(str, "\n")] = '\0';
+// 3 tries to log in
+bool login(void) {
+	char user[100], pass[100];
+	for (int i = 0; i < 3; i++) {
+		printf("\n\n========== LOGIN ==========\n");
+		printf("Username : ");
+		scanf("%s", user);
+		printf("Password : ");
+		scanf("%s", pass);
+		encode(pass);
+		if (strcmp(user, "G31") == 0 && strcmp(pass, "usthb2026GRP31") == 0)
+			return true;
+		printf("Wrong, try again.\n");
+	}
+	return false;
 }
-/*---------------------------------------
 
-    ADD A DEPARTURE
+int main(int argc, char *argv[]) {
+//project introduction
 
------------------------------------------*/
-void AddDeparture(list** H)
+printf("\t \t \t \t  In the name of Allah the most gracious and the most merciful");
+printf("\n \n \t \t \t \t \t \t  BUS STATION MANNAGEMENT");
+printf("\n\n\n\n \t \t \t \t  UNIVERSITY OF SCIENCE AND TECHNOLOGY HOUARI BOUMEDIENNE USTHB");
+printf("\n\t \t \t MAJOR: COMPUTER SCIENCE \t DEGREE: STATE ENGENEER \t year:2026/2027");
+printf("\n\n \t created by the 31st team");
+printf("\n from PRACTTICAL WORK GROUP 2     section A    2nd year");
+printf("\n MEMBERS:");
+printf("\n\tKhadidja Lebdi     252531427503");
+printf("\n\tManel    Daoud     252532491918");
+printf("\n\tLamia Racha Maatki 252531788303");
+printf("\n\tMaroua   Djenah    252531637911");
+
+ //login before the app
+ if (!login()) {
+	printf("\n Access denied.\n");
+	return 0;
+ }
+
+ //begining of the app
+ //variable boolean for exiting test
+ bool exit=false;
+ list* H=NULL;// the header of list
+do
 {
-    list *Q;
-    Departure D;
+printf("\n\n \n  \t YOU ARE WELCOME!");
+printf("\n \n \n \t \t  MENU \n \n ");
+printf("\n 1:ADD DEPARTURE \t 2:DELETE DEPARTURE \t 3:MODIFY A DEPARTURE TIME \t 4:SEARCH BY DESTINATION \t 5:RESERVE A SEAT \n 6:CANCEL RESERVATION \t 7:DISPLAY DEPARTURES \t 8:DISPLAY DEPARTURES BY TIME \t 9:DISPLAY STATICS \t 10:EXIT THE APPLICATION \n");
+//choose of operation by user
+int choice;
+printf("\n enter your choice \t");
+scanf("%d",&choice);
+while (choice<1 || choice>10){
+	printf("you tap a non-existant option ! \n choose again from menu ");
+	scanf("%d",&choice);
+}
+//verify if the manager really want to continue this operation
 
-    do {
-        D.number = ReadInt("Enter departure number: ");
+if(choice!=10){
 
-        if (exist(*H, D.number) == true)
-        {  
-         printf("This departure number already exists! Enter another one.\n");
-        }
-    
-    } while (exist(*H, D.number) == true);
-    
-    ReadString("Enter destination: ", D.destination, sizeof(D.destination));
-    
+int a;
+	printf("\n Are you sure you want to continue this operation \t 1:yes   2:no ");
+	scanf("%d",&a);
+	while(a!=1 && a!=2){
+	printf("\n 	TAPPING ERROR you chose non-existant option reenter your option \t ");
+	scanf("%d",&a);
+	}
+	if(a==2){continue;}
 
-
-
-    do {
-        D.departureTime.hour = ReadInt("Enter departure hour (0-23): ");
-    } while (D.departureTime.hour < 0 || D.departureTime.hour > 23);
-
-    do {
-        D.departureTime.minute = ReadInt("Enter departure minute (0-59): ");
-    } while (D.departureTime.minute < 0 || D.departureTime.minute > 59);
-
-    do {
-        D.busCapacity = ReadInt("Enter bus capacity: ");
-    } while (D.busCapacity <= 0);
-
-    do {
-        D.availableSeats = ReadInt("Enter available seats: ");
-    } while (D.availableSeats < 0 || D.availableSeats > D.busCapacity);
-
-
-    //PRICE and FINANCE (added by Manel)
-    do {
-        printf("Enter ticket price: ");
-        scanf("%f", &D.tickprice);
-    } while (D.tickprice < 0);
-
-    D.revenue = 0;
-    D.nbsold = 0;
-
-
-
-    Q = (list*)malloc(sizeof(list));
-    if (Q == NULL) {
-        printf("\t Memory allocation failed!\n");
-        return;
-    }
-    Q->value = D;
-    Q->next = *H;
-    *H = Q;
-    printf("\n \t Departure added successfully!\n");
+}
+	//in case confirmation
+switch (choice){
+	case 1 : printf("\n\n \t \t \t ADD DEPARTURE \n \n \n  ");AddDeparture(&H);break;
+	case 2 : printf("\n\n \t \t \t DELETE DEPARTURE \n\n\n ");delet(&H);break;
+	case 3 : printf("\n\n \t \t \t MODIFY A DEPARTURE TIME \n \n \n  ");ModifyDepartureTime(H);break;
+	case 4 : printf("\n\n \t \t \t SEACH BY DESTINATION \n\n\n ");searchdest(H);break;
+	case 5 : printf("\n\n \t \t \t RESERVE A SEAT\n \n\n");Reserve(H);break;
+	case 6 : printf("\n\n \t \t \t CANCEL RESERVATION \n \n \n");Cancel(H);break;
+	case 7 : printf("\n\n \t \t \t DISPLAY DEPARTURES \n \n \n");DisplayDepartures(H);break;
+	case 8 : printf("\n\n \t \t \t DISPLAY DEPARTURES BY TIME\n \n \n ");DisplayByTime(H);break;
+	case 9 : printf("\n\n \t \t \t DISPLAY STATICS \n \n \n ");DisplayStat(H);break;
+	case 10 : printf("\n\n \t \t \t EXIT \n \n \n");ext(H,&exit);break;
 }
 
-/*---------------------------------------
+}while(exit==false);
 
-    MODIFY DEPARTURE TIME
+printf("\n\n\n \t \t WELCOME BACK ANY TIME! ");
 
------------------------------------------*/
-
-
-void ModifyDepartureTime(list* H)
-{
-    list *P;
-    int Num;
-    Time NewTime;
-
-    if (H == NULL) {
-        printf("\t The list is empty\n");
-    }
-    else {
-
-        do {
-            Num = ReadInt("Enter an existing departure number: ");
-
-            P = H;
-            while (P != NULL && P->value.number != Num) {
-                P = P->next;
-            }
-
-            if (P == NULL) {
-                printf("Departure not found! Please enter an existing number.\n");
-            }
-
-        } while (P == NULL);
-
-        // Display the old departure time
-        printf("\nOld departure time: %02d:%02d\n",
-               P->value.departureTime.hour,
-               P->value.departureTime.minute);
-
-        // Enter the new time
-        do {
-            NewTime.hour = ReadInt("Enter new departure hour (0-23): ");
-        } while (NewTime.hour < 0 || NewTime.hour > 23);
-
-        do {
-            NewTime.minute = ReadInt("Enter new departure minute (0-59): ");
-        } while (NewTime.minute < 0 || NewTime.minute > 59);
-
-        P->value.departureTime = NewTime;
-
-        printf("\n Old time successfully replaced by: %02d:%02d\n",
-               NewTime.hour, NewTime.minute);
-    }
-}
-
-
-/*------------------------------
-
-    DELETE A DEPARATURE 
-
----------------------------------*/
-
-void delet(list **H)
-{
-    int number;
-    list *prev = NULL;
-    list *cur = *H;
-
-    if (*H == NULL) {
-        printf("\t The list is empty.\n");
-        return;
-    }
-
-    
-    number=ReadInt("Number of the departure to delete: ");
-
-    /* look for the departure */
-    
-	
-	
-	while (cur != NULL && cur->value.number != number) {
-        prev = cur;
-        cur = cur->next;
-    }
-
-    if (cur == NULL) {
-        printf("Departure not found.\n");
-        return;
-    }
-
-    /* delete it */
-    if (prev == NULL) {
-        *H = cur->next;               
-    } else {
-    
-        prev->next = cur->next;          
-    }
-    free(cur);
-    printf("Departure deleted.\n");
+	return 0;
 }
