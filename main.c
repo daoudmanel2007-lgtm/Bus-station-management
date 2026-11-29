@@ -3,10 +3,34 @@
 #include <stdbool.h>
 #include <string.h>
 #include  "datastructure.h"
-/* run this program using the console pauser or add your own getch, system("pause") or input loop */
+
+// codification 
+void encode(char s[]) {
+	for (int i = 0; s[i] != '\0'; i++) {
+		if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 32;
+		else if (s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + 32;
+	}
+}
+
+// 3 tries to log in
+bool login(void) {
+	char user[100], pass[100];
+	for (int i = 0; i < 3; i++) {
+		printf("\n\n========== LOGIN ==========\n");
+		printf("Username : ");
+		scanf("%s", user);
+		printf("Password : ");
+		scanf("%s", pass);
+		encode(pass);
+		if (strcmp(user, "G31") == 0 && strcmp(pass, "usthb2026GRP31") == 0)
+			return true;
+		printf("Wrong, try again.\n");
+	}
+	return false;
+}
 
 int main(int argc, char *argv[]) {
-//project introduction	
+//project introduction
 
 printf("\t \t \t \t  In the name of Allah the most gracious and the most merciful");
 printf("\n \n \t \t \t \t \t \t  BUS STATION MANNAGEMENT");
@@ -19,22 +43,29 @@ printf("\n\tKhadidja Lebdi     252531427503");
 printf("\n\tManel    Daoud     252532491918");
 printf("\n\tLamia Racha Maatki 252531788303");
 printf("\n\tMaroua   Djenah    252531637911");
+
+ //login before the app
+ if (!login()) {
+	printf("\n Access denied.\n");
+	return 0;
+ }
+
  //begining of the app
  //variable boolean for exiting test
  bool exit=false;
- list* H=NULL;// the header of list 
+ list* H=NULL;// the header of list
 do
 {
 printf("\n\n \n  \t YOU ARE WELCOME!");
 printf("\n \n \n \t \t  MENU \n \n ");
 printf("\n 1:ADD DEPARTURE \t 2:DELETE DEPARTURE \t 3:MODIFY A DEPARTURE TIME \t 4:SEARCH BY DESTINATION \t 5:RESERVE A SEAT \n 6:CANCEL RESERVATION \t 7:DISPLAY DEPARTURES \t 8:DISPLAY DEPARTURES BY TIME \t 9:DISPLAY STATICS \t 10:EXIT THE APPLICATION \n");
-//choose of operation by user 
+//choose of operation by user
 int choice;
 printf("\n enter your choice \t");
 scanf("%d",&choice);
 while (choice<1 || choice>10){
 	printf("you tap a non-existant option ! \n choose again from menu ");
-    scanf("%d",&choice);
+	scanf("%d",&choice);
 }
 //verify if the manager really want to continue this operation
 
@@ -52,7 +83,7 @@ int a;
 }
 	//in case confirmation
 switch (choice){
-    case 1 : printf("\n\n \t \t \t ADD DEPARTURE \n \n \n  ");AddDeparture(&H);break;
+	case 1 : printf("\n\n \t \t \t ADD DEPARTURE \n \n \n  ");AddDeparture(&H);break;
 	case 2 : printf("\n\n \t \t \t DELETE DEPARTURE \n\n\n ");delet(&H);break;
 	case 3 : printf("\n\n \t \t \t MODIFY A DEPARTURE TIME \n \n \n  ");ModifyDepartureTime(H);break;
 	case 4 : printf("\n\n \t \t \t SEACH BY DESTINATION \n\n\n ");searchdest(H);break;
@@ -64,12 +95,9 @@ switch (choice){
 	case 10 : printf("\n\n \t \t \t EXIT \n \n \n");ext(H,&exit);break;
 }
 
-
 }while(exit==false);
-
 
 printf("\n\n\n \t \t WELCOME BACK ANY TIME! ");
 
 	return 0;
-	
 }
