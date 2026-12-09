@@ -9,6 +9,11 @@ int ReadInt(const char message[]) {
     printf("%s", message);
     scanf("%d", &x);
     while (getchar() != '\n');
+    while(x<0){
+    	printf("TAPPING ERROR! negative value not accepted\n reenter value : \t");
+    	 scanf("%d", &x);
+         while (getchar() != '\n');
+	}
     return x;
 }
 

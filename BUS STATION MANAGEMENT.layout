@@ -5,7 +5,7 @@ TopLine=1
 LeftChar=1
 [Editors]
 Order=6,1,6,1,0,4,5,2
-Focused=4
+Focused=6
 [Editor_1]
 CursorCol=8
 CursorRow=73
@@ -32,9 +32,9 @@ CursorRow=39
 TopLine=28
 LeftChar=1
 [Editor_4]
-CursorCol=1
-CursorRow=65
-TopLine=42
+CursorCol=7
+CursorRow=20
+TopLine=28
 LeftChar=1
 [Editor_7]
 CursorCol=1

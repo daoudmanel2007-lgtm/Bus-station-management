@@ -6,7 +6,8 @@
 
 // codification 
 void encode(char s[]) {
-	for (int i = 0; s[i] != '\0'; i++) {
+	int i;
+	for (i = 0; s[i] != '\0'; i++) {
 		if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 32;
 		else if (s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + 32;
 	}
@@ -15,7 +16,8 @@ void encode(char s[]) {
 // 3 tries to log in
 bool login(void) {
 	char user[100], pass[100];
-	for (int i = 0; i < 3; i++) {
+	int i;
+	for ( i = 0; i < 3; i++) {
 		printf("\n\n__________LOGIN ____________\n");
 		printf("Username : ");
 		scanf("%s", user);
