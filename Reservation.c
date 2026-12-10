@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include "datastructure.h"
+
 float GetDiscount(int category)
 {
     if (category == 2)
@@ -11,23 +12,23 @@ float GetDiscount(int category)
         return 0.5;
     return 0;
 }
- 
+
 float CalculateTicketPrice(float basePrice, int category)
 {
     return basePrice - basePrice * GetDiscount(category);
 }
- 
+
 void PrintCategoryMenu()
 {
     printf("\n1. Adult (no discount)\n");
     printf("2. Student (20%% discount)\n");
     printf("3. Child (50%% discount)\n");
 }
- 
+
 int ReadCategory()
 {
     int category;
- 
+
     do {
         PrintCategoryMenu();
         printf("Choose category: ");
@@ -35,10 +36,10 @@ int ReadCategory()
         if (category < 1 || category > 3)
             printf("Invalid category!\n");
     } while (category < 1 || category > 3);
- 
+
     return category;
 }
- 
+
 void PrintTicket(list* P, char name[], int category, float finalPrice)
 {
     printf("\n_________ BUS TICKET __________\n");
@@ -57,16 +58,17 @@ void PrintTicket(list* P, char name[], int category, float finalPrice)
     printf("Final price: %.2f DA\n", finalPrice);
     printf("________________________________\n");
 }
- 
+
 void PrintRefund(float amount)
 {
     printf("Refund: %.2f DA\n", amount);
 }
- //search for a departure by its number
+
+// search for a departure by its number
 list* Search(list* H, int Num)
 {
     list *P;
- 
+
     P = H;
     while (P != NULL && P->value.number != Num) {
         P = P->next;
@@ -74,19 +76,30 @@ list* Search(list* H, int Num)
     return P;
 }
 
+/*----------------------------------------------------
+ Reads a full name (first name + family name)
+-----------------------------------------------------*/
+void ReadFullName(char name[], int size)
+{
+    do {
+        if (fgets(name, size, stdin) == NULL) {
+            name[0] = '\0';
+            return;
+        }
+        name[strcspn(name, "\n")] = '\0';
+    } while (name[0] == '\0');   /* skip empty lines left by earlier scanf */
+}
+
 /*---------------------------------------------------
-
-Reserve a seat and get your price and print the ticket
-
-------------------------------------------------------*/
-
+ Reserve a seat and get your price and print the ticket
+-----------------------------------------------------*/
 void Reserve(list* H)
 {
     list *P;
     int Num, category;
-    char name[30];
+    char name[50];
     float price;
- 
+
     if (H == NULL) {
         printf("The list is empty\n");
     }
@@ -94,40 +107,39 @@ void Reserve(list* H)
         printf("Enter departure number: ");
         scanf("%d", &Num);
         P = Search(H, Num);
- 
-        if (!exist(H, Num)) {      /* exist() using this function */
+
+        if (!exist(H, Num)) {
             printf("Departure not found\n");
         }
         else if (P->value.availableSeats == 0) {
             printf("This bus is full!\n");
         }
         else {
-            printf("Enter passenger name: ");
-            scanf("%s", name);
+            printf("Enter passenger name (first and family name): ");
+            ReadFullName(name, sizeof(name));
+
             category = ReadCategory();
             price = CalculateTicketPrice(P->value.tickprice, category);
- 
+
             P->value.availableSeats--;
             P->value.nbsold++;
             P->value.revenue = P->value.revenue + price;
- 
+
             printf("\nReservation successful!\n");
             PrintTicket(P, name, category, price);
         }
     }
 }
+
 /*-----------------------------------------
-
- Cancelling the reservation+ and get refund
-
+ Cancelling the reservation + get refund
 ------------------------------------------*/
-
 void Cancel(list* H)
 {
     list *P;
     int Num, category;
     float price;
- 
+
     if (H == NULL) {
         printf("The list is empty\n");
     }
@@ -135,8 +147,8 @@ void Cancel(list* H)
         printf("Enter departure number: ");
         scanf("%d", &Num);
         P = Search(H, Num);
- 
-        if (!exist(H, Num)) {      /* exist() using this function */
+
+        if (!exist(H, Num)) {
             printf("Departure not found\n");
         }
         else if (P->value.nbsold == 0) {
@@ -145,11 +157,11 @@ void Cancel(list* H)
         else {
             category = ReadCategory();
             price = CalculateTicketPrice(P->value.tickprice, category);
- 
+
             P->value.availableSeats++;
             P->value.nbsold--;
             P->value.revenue = P->value.revenue - price;
- 
+
             printf("Reservation cancelled!\n");
             PrintRefund(price);
         }

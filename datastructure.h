@@ -54,7 +54,7 @@ int ReadCategory(void);
 void PrintTicket(list* P, char name[], int category, float finalPrice);
 void PrintRefund(float amount);
 list* Search(list* H, int Num);
-
+void ReadFullName(char name[], int size);
 
 
 #endif  // End of header guard
